@@ -6,32 +6,7 @@
     <title>鮮乳坊莊園品鑑同樂會</title>
     <meta name="description" content="鮮乳坊莊園品鑑同樂會：單筆滿 $99 登錄發票收集牧草，升級品鑑家等級兌換獎勵，並可查詢全台銷售據點。">
     <!-- 使用系統常見無襯線字體 -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            // 鮮乳坊官方品牌色
-                            dark: '#2D2926',    // 深棕色
-                            primary: '#F3A69D', // 官方品牌粉色 - 主色調
-                            light: '#FBDACC',   // 官方品牌淺粉色 - 輔助色
-                            pale: '#FFF5F2',    // 極淺粉色背景
-                            cream: '#FFFFFF',   // 白色
-                            gold: '#C9A962',    // 金色（用於頂級獎勵）
-                            mint: '#B8D4CE'     // 薄荷綠點綴
-                        }
-                    },
-                    fontFamily: {
-                        display: ['"Noto Sans TC"', '"Microsoft JhengHei"', '"PingFang TC"', 'Arial', 'sans-serif'],
-                        sans: ['"Noto Sans TC"', '"Microsoft JhengHei"', '"PingFang TC"', 'Arial', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         /* ===== 基礎樣式 ===== */
         body { 
@@ -290,6 +265,8 @@
             color: transparent;
         }
     </style>
+    <!-- Tailwind 靜態建置（設定在 tailwind.config.js，重建方式見 README）。放在自訂樣式之後，與原本 CDN 的覆蓋順序相同 -->
+    <link rel="stylesheet" href="assets/tailwind.css">
 </head>
 <body class="font-sans text-brand-dark">
     <div id="app" class="min-h-screen flex flex-col">

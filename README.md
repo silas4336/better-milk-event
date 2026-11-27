@@ -61,7 +61,10 @@ npx serve
 ```
 better-milk-event/
 ├── index.html                    # 主要網站檔案
+├── tailwind.config.js            # Tailwind 設定（品牌色、字體）
+├── tailwind.input.css            # Tailwind 建置輸入檔
 ├── assets/
+│   ├── tailwind.css              # 建置好的 Tailwind 樣式（要 commit）
 │   ├── logo-zh/                  # 中文版 Logo
 │   │   ├── logo-horizontal.png
 │   │   └── ...
@@ -76,10 +79,20 @@ better-milk-event/
 ## 🛠️ 技術棧
 
 - **HTML5** - 網頁結構
-- **Tailwind CSS** (CDN) - 樣式框架
+- **Tailwind CSS** 3.4.17（靜態建置，不用 CDN）- 樣式框架
 - **Chart.js** - 數據圖表
 - **Vanilla JavaScript** - 互動功能
 - **LocalStorage** - 資料保存
+
+## 🎨 修改樣式後重建 Tailwind
+
+改了 `index.html` 裡的 class 或 `tailwind.config.js` 之後，在專案資料夾執行：（需要 Node.js，不會產生 node_modules）
+
+```bash
+npx tailwindcss@3.4.17 -c tailwind.config.js -i tailwind.input.css -o assets/tailwind.css
+```
+
+再把 `assets/tailwind.css` 一起 commit。不要加 `--minify`：壓縮時品牌色會被轉成 hsla 並差一個色階。
 
 ## 📅 活動期間
 
